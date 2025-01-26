@@ -256,10 +256,34 @@ ChatGPT to refine the wording
 
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+| **Task**                           | **Student**     | **Estimated Time** |
+|:----------------------------------:|:---------------:|:------------------:|
+| Set up project repository and version control | All students    | 1 day              |
+| Design API endpoints and overall architecture | Person A & D    | 2 days             |
+| Define database schema             | Person C        | 2 days             |
+| Research sentiment analysis tools  | Person D        | 2 days             |
+| Implement CRUD operations for journal entries | Person A        | 4 days             |
+| Set up frontend project structure  | Person B        | 2 days             |
+| Develop database schema and create tables | Person C        | 3 days             |
+| Create sentiment analysis microservice | Person D        | 5 days             |
+| Integrate sentiment service with API | Person A & D    | 3 days             |
+| Implement user authentication and role-based access | Person A        | 3 days             |
+| Develop frontend journal entry UI components | Person B        | 5 days             |
+| Add sentiment analysis visualization to frontend | Person B        | 4 days             |
+| Add search and filter functionality to API | Person A        | 3 days             |
+| Extend database schema for comments and shared journals | Person C        | 3 days             |
+| Implement collaboration and commenting features in API | Person A        | 4 days             |
+| Build frontend interface for comments and collaboration | Person B        | 4 days             |
+| Perform unit and integration testing for API | Person A        | 3 days             |
+| Test and refine database queries  | Person C        | 3 days             |
+| Test and optimize sentiment analysis service | Person D        | 3 days             |
+| Conduct usability testing for frontend | Person B        | 3 days             |
+| Deploy API to the cloud            | Person A        | 2 days             |
+| Deploy database to cloud platform  | Person C        | 2 days             |
+| Deploy sentiment analysis service  | Person D        | 2 days             |
+| Deploy frontend application        | Person B        | 2 days             |
+| Write API and technical documentation | Person A        | 2 days             |
+| Document database and queries      | Person C        | 2 days             |
+| Document sentiment service and integration | Person D        | 2 days             |
+| Create user guide and demo video   | Person B        | 2 days             |
+| Prepare final presentation         | All students    | 1 day              |
