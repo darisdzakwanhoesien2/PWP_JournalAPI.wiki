@@ -3,7 +3,7 @@
 |**Group Number**|     |                        
 |**Journal API** |    |                       
 |Syed Afsani|         |                 
-|Author 2 name|         |                
-|Author 3 name|         |                   
-|Author 4 name|         |                               
+|Daris Dzakwan Hoesien|         |                
+|Shourove Sutradhar Dip|         |                   
+|Muhammad Ramish|         |                               
 |Evaluation mode |      |                   
