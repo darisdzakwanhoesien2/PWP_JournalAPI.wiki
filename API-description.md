@@ -154,6 +154,7 @@ This section is important because it outlines the concepts that you will later i
 - **Comment**  
   Users can leave comments on shared journal entries.
 
+![Alt text](relational_database.png "Relational Database Phase 1")
 
 ---
 
@@ -249,7 +250,7 @@ Provides tools for analyzing the structure and sentiment of text, including:
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+ChatGPT to refine the wording 
 
 ---
 
