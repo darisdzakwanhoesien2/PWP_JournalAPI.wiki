@@ -60,7 +60,36 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+# JournalAPI
+
+The **JournalAPI** allows users to manage daily journaling activities and is integrated with sentiment analysis for emotional tagging. It enables the user to add, view, edit, and delete journal entries while analyzing the emotional sentiment of the text. The API also supports searching and filtering by date range, tags, or sentiment scores.
+
+## Larger Ecosystem
+
+This API would form one part of a much larger ecosystem that could include:
+
+- **Mental Wellness Applications**  
+  Integrating journaling insights into mood-tracking tools.
+
+- **Collaborative Platforms**  
+  Creative writing collaboration or shared journals among family or team members.
+
+- **Data Analytics Systems**  
+  Trend analysis and behavioral studies based on emotional tags and sentiment scores.
+
+## Key Functionality
+
+1. **CRUD Operations**  
+   A user can create, view, edit, and delete journal entries.
+
+2. **Sentiment Analysis**  
+   Automatically analyze the text content for emotional sentiment; store the score with tags.
+
+3. **Search and Filter**  
+   Search by keyword and filter entries by date range, sentiment score, or any custom tag.
+
+4. **Collaboration**  
+   Allow users to comment on shared journals or collaborate on projects.
 
 ---
 
@@ -89,7 +118,42 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+# Key Concepts
+
+## User
+- **Definition**: Represents an individual using the system.
+- **Capabilities**:
+  - Manage personal journal entries.
+  - Collaborate with other users.
+
+## Journal Entry
+- **Definition**: Represents a single entry created by a user.
+- **Attributes**:
+  - **Title**: A brief descriptive heading.
+  - **Content**: The main body text of the entry.
+  - **Date**: When the entry was created or updated.
+  - **Tags**: Custom labels added by the user.
+  - **Sentiment**: Emotion analysis metadata.
+
+## Sentiment
+- **Definition**: Metadata linked to journal entries indicating emotional tone.
+- **Includes**:
+  - **Sentiment Score**: E.g., positive, neutral, or negative.
+  - **Emotional Tags**: E.g., happy, sad, reflective.
+
+## Comment
+- **Definition**: Represents feedback or interaction on a journal entry.
+- **Context**:
+  - Created by collaborators or other users with access.
+
+## Relationships
+- **User**  
+  A user can create multiple journal entries.
+- **Journal Entry**  
+  Each journal entry has an associated sentiment analysis result.
+- **Comment**  
+  Users can leave comments on shared journal entries.
+
 
 ---
 
@@ -107,9 +171,34 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+## Client: Journal Web Application
 
+### Functionality
+- Provides a user-friendly interface for:
+  - Adding, editing, and deleting journal entries.
+  - Viewing sentiment trends over time (e.g., graphs or pie charts).
+  - Searching and filtering entries by sentiment, date, or tags.
+  - Allowing users to collaborate by commenting on shared entries.
 
+### Integration
+- Interacts with the API to:
+  - **Create Journal Entries**: `POST /entries/`
+  - **Retrieve All Entries**: `GET /entries/`
+  - **Add Comments to Entries**: `POST /entries/{id}/comments/`
+
+---
+
+## Service: Sentiment Analysis Microservice
+
+### Functionality
+- Analyzes the sentiment of journal content and generates:
+  - Emotional tags.
+  - Sentiment scores.
+
+### Integration
+- The main API interacts with the service by:
+  - Sending journal text for analysis: `POST /analyze`
+  - Receiving sentiment data to store in the database.
 
 ## Related work
 <details>
@@ -127,9 +216,32 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
+# Example API: Google Cloud Natural Language API
 
+## Functionality
+Provides tools for analyzing the structure and sentiment of text, including:
+- **Sentiment Analysis**: Measures polarity (positive, negative, neutral) and magnitude (intensity of sentiment).
+- **Syntax Analysis**: Analyzes the grammatical structure of text.
+- **Entity Recognition**: Identifies entities such as people, places, and organizations within the text.
 
-:pencil2: *Write your text here*
+## API Type
+- **RPC**: Each request focuses on a specific task, such as sentiment analysis or syntax parsing.
+
+## Example Client
+- **Journal App**:
+  - Submits text to the API for analysis.
+  - Displays the sentiment analysis result (e.g., polarity and magnitude) to the user.
+
+---
+
+## Comparison
+
+| **Feature**                     | **Google Cloud Natural Language API**                   | **JournalAPI**                                      |
+|----------------------------------|---------------------------------------------------------|---------------------------------------------------|
+| **Purpose**                      | General-purpose text analysis                          | Specialized for journaling with built-in CRUD operations |
+| **Sentiment Analysis**           | Measures polarity and magnitude                        | Analyzes sentiment and integrates results directly into journal entries |
+| **Additional Features**          | Syntax analysis, entity recognition                    | Collaboration, search/filtering, and tagging     |
+| **System Integration**           | Standalone analysis tool                               | Full CRUD system with sentiment insights         |
 
 ---
 
