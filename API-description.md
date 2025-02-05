@@ -199,18 +199,19 @@ The purpose of this task is to get more familiar with what an API is. This will 
 # Example API: Google Cloud Natural Language API
 
 ## Functionality
-Provides tools for analyzing the structure and sentiment of text, including:
-- **Sentiment Analysis**: Measures polarity (positive, negative, neutral) and magnitude (intensity of sentiment).
-- **Syntax Analysis**: Analyzes the grammatical structure of text.
-- **Entity Recognition**: Identifies entities such as people, places, and organizations within the text.
+Google Cloud Natural Language API provides both traditional REST/HTTP and gRPC interfaces. They also provide their built-in client libraries to access the API. However, it allows others to write their own client libraries that use its REST/HTTP or gRPC API. 
+The key features of **RPC API** includes sentiment analysis, entity recognition, entity sentiment analysis, syntax analysis, text classification and content moderation features. RPC API interacts through resource-based URLs and focuses on invoking specific operations. This API offers specific function-oriented methods such as AnalyzeEntities, AnalyzeSentiment, etc. This also provides different versions such as v1, v1betav2 and v2. 
+The **Rest API** provides natural language processing (NLP) capabilities such as sentiment and syntax analysis, entity recognition, text classification, text annotation and content moderation. This helps finding out the meaning of text by providing machine learning models in REST API which is easy to use. It can be used to extract information about blog posts, events, news articles to understand sentiment about product on social media. This RestAPI provides different versions such as v1, v1betav2 and v2. Each of them offers different methods for text analysis. Some key methods include AnalyzeEntities, AnalyzeSentiment, AnnotateText, etc. The RestAPI uses HTTP POST methods for text analysis. And interaction with the API involves sending JSON payloads to the endpoints and receiving JSON response with text analysis results.
 
 ## API Type
-- **RPC**: Each request focuses on a specific task, such as sentiment analysis or syntax parsing.
+Google Cloud Natural Language API provides both REST/HTTP and RPC API.
+The REST API follows a **pure REST** architecture, because it focuses on processing and analyzing text.
 
 ## Example Client
-- **Journal App**:
-  - Submits text to the API for analysis.
-  - Displays the sentiment analysis result (e.g., polarity and magnitude) to the user.
+According to the **enlyft.com**, 24 companies  use Google Cloud Natural Language API. The companies that use Google Cloud Natural Language API are most often found in United States and in the Computer Software industry. 
+Some example companies are:
+- Key Support Services. LLC
+- Amdocs Ltd
 
 ---
 
