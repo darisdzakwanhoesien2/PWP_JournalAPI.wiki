@@ -68,17 +68,7 @@ This API is not only useful for helping users create, manage, and share journals
 
 ## Key Functionality
 
-1. **CRUD Operations**  
-   A user can create, view, edit, and delete journal entries.
-
-2. **Sentiment Analysis**  
-   Automatically analyze the text content for emotional sentiment; store the score with tags.
-
-3. **Search and Filter**  
-   Search by keyword and filter entries by date range, sentiment score, or any custom tag.
-
-4. **Collaboration**  
-   Allow users to comment on shared journals or collaborate on projects.
+The CRUD operations being provided by the API are that a user can create, view, edit, and delete journal entries. Then there is sentiment analysis which uses an external API to which the text is sent, which then analyzes the content of the text for emotional sentinment while storing the score of the text with tags, and send back the response for the score of the text. Moreover, the users can search their entries or public entries by other users by keyword and filter entries by date range, sentiment score, or any custom tag. The public entries allow all users to comment on it.
 
 ---
 
