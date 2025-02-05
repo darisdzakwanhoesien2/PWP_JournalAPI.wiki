@@ -62,20 +62,9 @@ A really short version of an overview for the RESTful Web API could be:
 
 # JournalAPI
 
-The **JournalAPI** allows users to manage daily journaling activities and is integrated with sentiment analysis for emotional tagging. It enables the user to add, view, edit, and delete journal entries while analyzing the emotional sentiment of the text. The API also supports searching and filtering by date range, tags, or sentiment scores.
+The **JournalAPI** allows users to manage daily journaling activities such as to add, view, edit, and delete journal entries. Moreover, it is integrated with sentiment analysis for emotional tagging. While users are creating journals, the API also analyzes the emotional sentiment of the text. By looking at specific keywords and/or emojis, the API will put sentiment tags on the journal entry. A user can also keep their journals either private or public so that everyone can view them and make comments. The API also supports searching and filtering by date range, tags, or sentiment scores.
 
-## Larger Ecosystem
-
-This API would form one part of a much larger ecosystem that could include:
-
-- **Mental Wellness Applications**  
-  Integrating journaling insights into mood-tracking tools.
-
-- **Collaborative Platforms**  
-  Creative writing collaboration or shared journals among family or team members.
-
-- **Data Analytics Systems**  
-  Trend analysis and behavioral studies based on emotional tags and sentiment scores.
+This API is not only useful for helping users create, manage, and share journals but the data being generated from it can be used in mental wellness applications such as mood tracking tools, collaborative platforms such as shared team journals, and for behavioural studies.
 
 ## Key Functionality
 
