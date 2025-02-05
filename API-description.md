@@ -200,7 +200,9 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ## Functionality
 Google Cloud Natural Language API provides both traditional REST/HTTP and gRPC interfaces. They also provide their built-in client libraries to access the API. However, it allows others to write their own client libraries that use its REST/HTTP or gRPC API. 
+
 The key features of **RPC API** includes sentiment analysis, entity recognition, entity sentiment analysis, syntax analysis, text classification and content moderation features. RPC API interacts through resource-based URLs and focuses on invoking specific operations. This API offers specific function-oriented methods such as AnalyzeEntities, AnalyzeSentiment, etc. This also provides different versions such as v1, v1betav2 and v2. 
+
 The **Rest API** provides natural language processing (NLP) capabilities such as sentiment and syntax analysis, entity recognition, text classification, text annotation and content moderation. This helps finding out the meaning of text by providing machine learning models in REST API which is easy to use. It can be used to extract information about blog posts, events, news articles to understand sentiment about product on social media. This RestAPI provides different versions such as v1, v1betav2 and v2. Each of them offers different methods for text analysis. Some key methods include AnalyzeEntities, AnalyzeSentiment, AnnotateText, etc. The RestAPI uses HTTP POST methods for text analysis. And interaction with the API involves sending JSON payloads to the endpoints and receiving JSON response with text analysis results.
 
 ## API Type
