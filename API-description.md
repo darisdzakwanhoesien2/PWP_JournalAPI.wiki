@@ -99,41 +99,19 @@ This section is important because it outlines the concepts that you will later i
 
 # Key Concepts
 
-## User
-- **Definition**: Represents an individual using the system.
-- **Capabilities**:
-  - Manage personal journal entries.
-  - Collaborate with other users.
+1.⁠ ⁠User: with their personal information inserted into the system (id, username, email, password) allows them to make their profile visible for all/certain people/private
+2.⁠ ⁠Journal Entry: The user can create, manage, and interact with journal entries in the text format with the hashtag, to which the Sentiment Analysis and Tagging will be applied automatically to define the feeling of these particular posts, the post can be set for the public, restricted partially, or completely private. The created time and modified time will be tracked as well
+3.⁠ ⁠Comment: Other users can interact with other’s posts that are opened for them (partially restricted like close friends or public)
+4.⁠ ⁠Dashboard: User can evaluate their input and to understand their emotion across time, to find the optimal period of working
 
-## Journal Entry
-- **Definition**: Represents a single entry created by a user.
-- **Attributes**:
-  - **Title**: A brief descriptive heading.
-  - **Content**: The main body text of the entry.
-  - **Date**: When the entry was created or updated.
-  - **Tags**: Custom labels added by the user.
-  - **Sentiment**: Emotion analysis metadata.
+![Alt text](concept_graph.png "Relational Database Phase 1")
 
-## Sentiment
-- **Definition**: Metadata linked to journal entries indicating emotional tone.
-- **Includes**:
-  - **Sentiment Score**: E.g., positive, neutral, or negative.
-  - **Emotional Tags**: E.g., happy, sad, reflective.
-
-## Comment
-- **Definition**: Represents feedback or interaction on a journal entry.
-- **Context**:
-  - Created by collaborators or other users with access.
-
-## Relationships
-- **User**  
-  A user can create multiple journal entries.
-- **Journal Entry**  
-  Each journal entry has an associated sentiment analysis result.
-- **Comment**  
-  Users can leave comments on shared journal entries.
-
-![Alt text](relational_database.png "Relational Database Phase 1")
+1.⁠ ⁠**User ↔ Journal Entry:** Each journal entry belongs to exactly one user, where the user can create multiple journal entries.
+2.⁠ ⁠**Journal Entry ↔ Sentiment Analysis:** Sentiment analysis is automatically generated for each entry is created or updated, and return the score and list of emotional tagging
+3.⁠ ⁠**Journal Entry ↔ Comment:** A journal entry (if public or partially restricted) can have multiple* comments, where each comment is linked to exactly one* journal entry.
+4.⁠ ⁠**User ↔ Comment:** A user can create multiple comments on journal entries, where each comment belongs to exactly one user.
+5.⁠ ⁠**Journal Entry ↔ Tag:** A journal entry *can have multiple* tags, also a tag can be associated with multiple journal entries (many-to-many relationship).
+6.⁠ ⁠**User ↔ Dashboard:** each user has one dashboard to track emotional trends, and it’s aggregates data from journal entries and sentiment analysis.
 
 ---
 
