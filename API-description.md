@@ -187,11 +187,18 @@ Google Cloud Natural Language API provides both REST/HTTP and RPC API.
 The REST API follows a **pure REST** architecture, because it focuses on processing and analyzing text.
 
 ## Example Client
-According to the **enlyft.com**, 24 companies  use Google Cloud Natural Language API. The companies that use Google Cloud Natural Language API are most often found in United States and in the Computer Software industry. 
-Some example companies are:
-- Key Support Services. LLC
-- Amdocs Ltd
+Audience: Mental Health Patients. Based on the AI LA / MIT Hacking Medicine Hackathon in 2019, project called Mirror, 3 therapist be interested in their technology, which in JournalAPI aims to documented user’s daily life as their daily reflection. Setting up in private for their own reflection and public to gather better insights on the better ways to solve their issue
 
+Other Hackathon called JournalBuddy, have wider users that utilize this, aiming for everyone with the intention of: 
+
+- ⁠Stress Relief by writing down thoughts and feelings, as the act of calmness and relaxation
+- ⁠⁠Creativity Boost: Journaling provides a space for exploring ideas, brainstorming, and reflection, fostering creativity
+- ⁠⁠Stream of Consciousness and Improve Confidence : Engaging into self-awareness activities, allows user to connect with their inner thoughts and feelings on a deeper level, , providing insights into emotions and behavior pattern that lead to boost self-esteem and confidence
+- ⁠⁠Gratitude Journaling: Cultivating a gratitude journal promotes positive brain changes, helping individuals focus on blessings, gain clarity, and alleviate stress
+
+References:
+- ⁠https://github.com/markwk/mindset_journaling_app 
+- https://lablab.ai/event/leap-2024-hackathon/team-noir/journal-buddy
 ---
 
 ## Comparison
