@@ -86,7 +86,7 @@ Here are the list of table in these API
 ✔️ **Comments** allow discussions on journal entries.  
 ✔️ **Timestamps** are automatically updated for creation and modification.  
 
-## **1️⃣ User Model (`users`)**
+## **1. User Model (`users`)**
 
 | **Name**   | **Type**      | **Restrictions**                     | **Description**               | **Characteristics** | **Links** |
 |-----------|-------------|---------------------------------|------------------------------|--------------------|-----------|
@@ -95,14 +95,11 @@ Here are the list of table in these API
 | `email`    | String(100) | Unique, Not Null               | Email for authentication    | Unique, Required  | -         |
 | `password` | String(255) | Not Null                        | Hashed password             | -                 | -         |
 
-### 🔗 **Relationships**
-- **One-to-Many** with `JournalEntry`: A user **can create multiple journal entries**.
-- **One-to-Many** with `EditHistory`: A user **can edit multiple entries**.
-- **One-to-Many** with `Comment`: A user **can post multiple comments**.
+The user model represents all the users of the JournalAPI. Each user will have a unique id, a username, an email, and a password. A user can create and edit multiple journal entries, and can post multiple comments. In terms of relationships with other models, the user model has **One-to-Many** relations with 'JournalEntry', 'EditHistory', and 'Comment' models.
 
 ---
 
-## **2️⃣ Journal Entry Model (`journal_entries`)**
+## **2. Journal Entry Model (`journal_entries`)**
 
 | **Name**          | **Type**        | **Restrictions**                 | **Description**                  | **Characteristics** | **Links**          |
 |------------------|--------------|---------------------------------|--------------------------------|--------------------|----------------|
@@ -116,14 +113,11 @@ Here are the list of table in these API
 | `sentiment_tag` | String (JSON) | Default: `[]`                  | Sentiment-based categories   | Stored as JSON    | -              |
 | `last_updated`  | DateTime     | Auto-update                     | Timestamp of last edit       | Auto-updated      | -              |
 
-### 🔗 **Relationships**
-- **Many-to-One** with `User`: Each journal entry **belongs to a user**.
-- **One-to-Many** with `EditHistory`: Each journal entry **can have multiple edits**.
-- **One-to-Many** with `Comment`: Each journal entry **can have multiple comments**.
+The journal entry model represents all the journal entries a user can make in the JournalAPI. Each journal entry will have a unique id, a user_id it is associated to, and other attributes such as title, content, date, tages, sentiment_score, sentiment_tag, and last_updated. Each journal entry belongs to only one user, and it can have multiple edits and comments. In terms of relationships with other models, the journal entry model has **One-to-Many** relations with 'EditHistory' and 'Comment' models, and **Many-to-One** relation with 'User' model.
 
 ---
 
-## **3️⃣ Edit History Model (`edit_history`)**
+## **3. Edit History Model (`edit_history`)**
 
 | **Name**         | **Type**        | **Restrictions**                 | **Description**                | **Characteristics** | **Links**              |
 |-----------------|--------------|---------------------------------|--------------------------------|--------------------|----------------------|
@@ -134,13 +128,11 @@ Here are the list of table in these API
 | `previous_content` | Text    | Not Null                        | Content before the edit      | -                 | -                    |
 | `new_content`  | Text         | Not Null                        | Updated content              | -                 | -                    |
 
-### 🔗 **Relationships**
-- **Many-to-One** with `JournalEntry`: Each edit **belongs to a journal entry**.
-- **Many-to-One** with `User`: Each edit **was made by a specific user**.
+The edit history model represents all the edits made to a particular journal entry by a user in the JournalAPI. Each edit will have a unique id, journal_entry_id, a user_id it is associated to, and other attributes such as edited_at, previous_content, and new_content. Each edit belongs to only one journal entry, and it can only have one user. In terms of relationships with other models, the edit history model has **Many-to-One** relations with 'User' and 'JournalEntry' models.
 
 ---
 
-## **4️⃣ Comment Model (`comments`)**
+## **4. Comment Model (`comments`)**
 
 | **Name**         | **Type**        | **Restrictions**                 | **Description**              | **Characteristics** | **Links**              |
 |-----------------|--------------|---------------------------------|------------------------------|--------------------|----------------------|
@@ -150,9 +142,7 @@ Here are the list of table in these API
 | `content`      | Text         | Not Null                        | Text of the comment         | -                 | -                    |
 | `timestamp`    | DateTime     | Default: `datetime.utcnow`     | Timestamp of comment        | Auto-generated    | -                    |
 
-### 🔗 **Relationships**
-- **Many-to-One** with `JournalEntry`: Each comment **belongs to a journal entry**.
-- **Many-to-One** with `User`: Each comment **was made by a user**.
+The comments model represents all the comments made to a particular journal entry by a user in the JournalAPI. Each comment will have a unique id, journal_entry_id, a user_id it is associated to, and other attributes such as content and timestamp. Each comment belongs to only one journal entry, and it can only have one user. In terms of relationships with other models, the comments model has **Many-to-One** relations with 'User' and 'JournalEntry' models.
 
 ---
 
