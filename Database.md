@@ -79,12 +79,87 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 :pencil2: *The table can have the following structure*
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+Here are the list of table in these API
+✔️ **Users** can **write journal entries, edit them, and add comments**.  
+✔️ **Journal entries** store **sentiment analysis scores and tags**.  
+✔️ **Edit history** keeps track of changes, linking them to users and journal entries.  
+✔️ **Comments** allow discussions on journal entries.  
+✔️ **Timestamps** are automatically updated for creation and modification.  
+
+## **1️⃣ User Model (`users`)**
+
+| **Name**   | **Type**      | **Restrictions**                     | **Description**               | **Characteristics** | **Links** |
+|-----------|-------------|---------------------------------|------------------------------|--------------------|-----------|
+| `id`      | Integer     | Primary Key, Auto-increment    | Unique identifier for user   | Unique            | -         |
+| `username` | String(50)  | Not Null                        | Username of the user        | -                 | -         |
+| `email`    | String(100) | Unique, Not Null               | Email for authentication    | Unique, Required  | -         |
+| `password` | String(255) | Not Null                        | Hashed password             | -                 | -         |
+
+### 🔗 **Relationships**
+- **One-to-Many** with `JournalEntry`: A user **can create multiple journal entries**.
+- **One-to-Many** with `EditHistory`: A user **can edit multiple entries**.
+- **One-to-Many** with `Comment`: A user **can post multiple comments**.
+
+---
+
+## **2️⃣ Journal Entry Model (`journal_entries`)**
+
+| **Name**          | **Type**        | **Restrictions**                 | **Description**                  | **Characteristics** | **Links**          |
+|------------------|--------------|---------------------------------|--------------------------------|--------------------|----------------|
+| `id`            | Integer      | Primary Key, Auto-increment    | Unique identifier for entry   | Unique            | -              |
+| `user_id`       | Integer      | Foreign Key (`users.id`)       | User who created the entry    | Required          | 🔗 `users.id`  |
+| `title`         | String(200)  | Not Null                        | Title of the entry           | -                 | -              |
+| `content`       | Text         | Not Null                        | Content of the entry         | -                 | -              |
+| `date`          | DateTime     | Default: `datetime.utcnow`     | Timestamp of creation        | Auto-generated    | -              |
+| `tags`          | String (JSON) | Default: `[]`                  | Custom labels from user      | Stored as JSON    | -              |
+| `sentiment_score` | Float       | Nullable                        | Sentiment analysis score     | -                 | -              |
+| `sentiment_tag` | String (JSON) | Default: `[]`                  | Sentiment-based categories   | Stored as JSON    | -              |
+| `last_updated`  | DateTime     | Auto-update                     | Timestamp of last edit       | Auto-updated      | -              |
+
+### 🔗 **Relationships**
+- **Many-to-One** with `User`: Each journal entry **belongs to a user**.
+- **One-to-Many** with `EditHistory`: Each journal entry **can have multiple edits**.
+- **One-to-Many** with `Comment`: Each journal entry **can have multiple comments**.
+
+---
+
+## **3️⃣ Edit History Model (`edit_history`)**
+
+| **Name**         | **Type**        | **Restrictions**                 | **Description**                | **Characteristics** | **Links**              |
+|-----------------|--------------|---------------------------------|--------------------------------|--------------------|----------------------|
+| `id`           | Integer      | Primary Key, Auto-increment    | Unique identifier for edit    | Unique            | -                    |
+| `journal_entry_id` | Integer | Foreign Key (`journal_entries.id`) | Journal entry that was edited | Required          | 🔗 `journal_entries.id` |
+| `user_id`      | Integer      | Foreign Key (`users.id`)       | User who edited the entry    | Required          | 🔗 `users.id`         |
+| `edited_at`    | DateTime     | Default: `datetime.utcnow`     | Timestamp of edit            | Auto-generated    | -                    |
+| `previous_content` | Text    | Not Null                        | Content before the edit      | -                 | -                    |
+| `new_content`  | Text         | Not Null                        | Updated content              | -                 | -                    |
+
+### 🔗 **Relationships**
+- **Many-to-One** with `JournalEntry`: Each edit **belongs to a journal entry**.
+- **Many-to-One** with `User`: Each edit **was made by a specific user**.
+
+---
+
+## **4️⃣ Comment Model (`comments`)**
+
+| **Name**         | **Type**        | **Restrictions**                 | **Description**              | **Characteristics** | **Links**              |
+|-----------------|--------------|---------------------------------|------------------------------|--------------------|----------------------|
+| `id`           | Integer      | Primary Key, Auto-increment    | Unique identifier for comment | Unique            | -                    |
+| `journal_entry_id` | Integer | Foreign Key (`journal_entries.id`) | Journal entry the comment belongs to | Required          | 🔗 `journal_entries.id` |
+| `user_id`      | Integer      | Foreign Key (`users.id`)       | User who made the comment    | Required          | 🔗 `users.id`         |
+| `content`      | Text         | Not Null                        | Text of the comment         | -                 | -                    |
+| `timestamp`    | DateTime     | Default: `datetime.utcnow`     | Timestamp of comment        | Auto-generated    | -                    |
+
+### 🔗 **Relationships**
+- **Many-to-One** with `JournalEntry`: Each comment **belongs to a journal entry**.
+- **Many-to-One** with `User`: Each comment **was made by a user**.
+
+---
+
+## 📊 **Entity-Relationship Diagram (ERD)**
+
+![Database ERD](database-schema.png "Entity-Relationship Diagram for the Journal System")
+
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
