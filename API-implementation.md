@@ -244,7 +244,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+Authentication in the Journal API is implemented using JWT (JSON Web Tokens). Upon successful login, the API returns a JWT token, which the client must include in the Authorization header of subsequent requests. This token is used to authenticate and authorize access to protected resources, such as journal entries and comments. All endpoints, except **/users/register** and **/users/login**, require a valid JWT token. 
 
 ---
 
@@ -252,7 +252,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+AI tools, such as ChatGPT, were utilized during the development process to refine documentation, generate boilerplate code for testing, and brainstorm solutions for edge cases.
 
 ---
 
