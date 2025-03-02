@@ -131,6 +131,35 @@ In this section it is your responsibility that your API handles requests correct
 
 </details>
 
+The Journal API includes a comprehensive suite of functional tests to ensure that all endpoints behave as expected. The tests are implemented using Python's unittest framework and cover the following scenarios:
+
+# User Management:
+
+* Registration of a new user.
+
+* Login and JWT token generation.
+
+* Retrieval, update, and deletion of user details.
+
+# Journal Entry Management:
+
+* Creation of a new journal entry.
+
+* Retrieval of all entries for a user.
+
+* Update and deletion of a specific journal entry.
+
+# Comment Management:
+
+* Adding a comment to a journal entry.
+
+* Retrieving all comments for an entry.
+
+* Updating and deleting a specific comment.
+
+The test scripts (test_user_routes.py, test_journal_entry_routes.py, and test_comments.py) are located in the tests/ directory. Each test case is commented to explain its purpose, and the tests include edge cases to force error messages (e.g., invalid input, unauthorized access).
+
+During testing, several issues were identified and resolved. For instance, initial tests revealed that some endpoints did not properly validate JWT tokens, allowing unauthorized access. This was addressed by adding token validation to all protected routes. Another issue involved database integrity, where deleting a user did not cascade delete associated journal entries and comments. This was fixed by configuring cascade deletion in the database models. Input validation was also improved to handle missing or invalid data gracefully, returning appropriate HTTP status codes and error messages. 
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
