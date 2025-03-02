@@ -56,7 +56,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
+|User Management       | /users/register | Registers a new user with a username, email, and password. | POST | Yes |
 |Resource Name 2       |              |                      |                      |             |
 
 ---
