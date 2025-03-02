@@ -57,8 +57,25 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
 |User Management       | /users/register | Registers a new user with a username, email, and password. | POST | Yes |
-|Resource Name 2       |              |                      |                      |             |
+|       | /users/login | Authenticates a user and returns a JWT token for subsequent requests. | POST | Yes |
 
+
+<html>
+<body>
+<!--StartFragment-->
+Resource Name | Resource URL | Resource Description | Supported Methods | Implemented
+-- | -- | -- | -- | --
+User Management | /users/register | Registers a new user with a username, email, and password. | POST | Yes
+  | /users/login | Authenticates a user and returns a JWT token for subsequent requests. | POST | Yes
+  | /users/{user_id} | Retrieves, updates, or deletes a user's details based on the provided user_id. | GET, PUT, DELETE | Yes
+Journal Entry | /entries/ | Creates a new journal entry or retrieves all entries for the authenticated user. | POST, GET | Yes
+  | /entries/{entry_id} | Retrieves, updates, or deletes a specific journal entry based on the entry_id. | GET, PUT, DELETE | Yes
+Comment Management | /entries/{entry_id}/comments | Adds a new comment to a journal entry or retrieves all comments for the entry. | POST, GET | Yes
+  | /comments/{comment_id} | Updates or deletes a specific comment based on the comment_id. | PUT, DELETE | Yes
+
+<!--EndFragment-->
+</body>
+</html>
 ---
 
 ## Basic implementation
