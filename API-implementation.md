@@ -140,6 +140,8 @@ A suite of functional tests has been developed to ensure the reliability and cor
 ### Issues
 
 During testing, several issues were identified and resolved. For instance, initial tests revealed that some endpoints did not properly validate JWT tokens, allowing unauthorized access. This was addressed by adding token validation to all protected routes. Another issue involved database integrity, where deleting a user did not cascade delete associated journal entries and comments. This was fixed by configuring cascade deletion in the database models. Input validation was also improved to handle missing or invalid data gracefully, returning appropriate HTTP status codes and error messages. 
+
+
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
