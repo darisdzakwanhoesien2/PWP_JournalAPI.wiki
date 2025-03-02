@@ -131,6 +131,9 @@ In this section it is your responsibility that your API handles requests correct
 
 </details>
 
+
+---
+
 The Journal API includes a comprehensive set of functional tests to ensure that all endpoints behave as expected. The tests are implemented using Python's unittest framework and cover the following scenarios:
 
 ### Testing Summary
@@ -141,9 +144,6 @@ A set of functional tests has been developed to ensure the reliability and corre
 
 During testing, several issues were identified and resolved. Initial tests revealed that some endpoints did not properly validate JWT tokens, allowing unauthorized access. This was addressed by adding token validation to all protected routes. Another issue involved database integrity, where deleting a user did not cascade delete associated journal entries and comments. This was fixed by configuring cascade deletion in the database models. Input validation was also improved to handle missing or invalid data, returning correct HTTP status codes and error messages. 
 
-
----
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
 ---
 
@@ -161,8 +161,6 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 </details>
 
 ---
-
-:pencil2: *Write your text here*
 
 Each resource is uniquely addressable via a URL, such as **/entries/{entry_id}** for a specific journal entry or **/comments/{comment_id}** for a specific comment. The API employs a uniform interface, using standard HTTP methods to perform operations on resources. For example, **POST /entries/** creates a new journal entry, while **PUT /entries/{entry_id}** updates an existing one. Responses include appropriate HTTP status codes, such as 200 for success, 404 for not found, and 401 for unauthorized access.
 
