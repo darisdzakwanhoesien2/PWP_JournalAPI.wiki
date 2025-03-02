@@ -164,6 +164,10 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 :pencil2: *Write your text here*
 
+Each resource is uniquely addressable via a URL, such as **/entries/{entry_id}** for a specific journal entry or **/comments/{comment_id}** for a specific comment. The API employs a uniform interface, using standard HTTP methods to perform operations on resources. For example, **POST /entries/** creates a new journal entry, while **PUT /entries/{entry_id}** updates an existing one. Responses include appropriate HTTP status codes, such as 200 for success, 404 for not found, and 401 for unauthorized access.
+
+The API is stateless, meaning it does not maintain client state between requests. Each request must include all necessary information, such as the **JWT token** for authentication. This design ensures that the API can scale horizontally and handle requests independently. Connectedness, another REST principle, will be addressed in more depth in future iterations, with the addition of hypermedia controls to guide clients through the API.
+
 ---
 
 ## Extras
