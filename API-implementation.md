@@ -131,15 +131,15 @@ In this section it is your responsibility that your API handles requests correct
 
 </details>
 
-The Journal API includes a comprehensive suite of functional tests to ensure that all endpoints behave as expected. The tests are implemented using Python's unittest framework and cover the following scenarios:
+The Journal API includes a comprehensive set of functional tests to ensure that all endpoints behave as expected. The tests are implemented using Python's unittest framework and cover the following scenarios:
 
 ### Testing Summary
 
-A suite of functional tests has been developed to ensure the reliability and correctness of the Journal API. These tests, implemented using Python's unittest framework, cover all major functionalities, including user management, journal entry creation, and comment handling. Each test case is designed to validate specific behaviors, such as successful resource creation, proper error handling for invalid inputs, and correct enforcement of authentication requirements. For example, the test_user_routes.py script tests user registration, login, and profile management, while test_journal_entry_routes.py validates journal entry creation, retrieval, updating, and deletion.
+A set of functional tests has been developed to ensure the reliability and correctness of the Journal API. These tests cover all major functionalities, including user management, journal entry creation, and comment handling. Each test case is designed to validate specific behaviors, such as successful resource creation, proper error handling for invalid inputs, and correct authentication requirements. For example, the **test_user_routes.py** script tests user registration, login, and profile management, while **test_journal_entry_routes.py** validates journal entry creation, retrieval, updating, and deletion.
 
 ### Issues
 
-During testing, several issues were identified and resolved. For instance, initial tests revealed that some endpoints did not properly validate JWT tokens, allowing unauthorized access. This was addressed by adding token validation to all protected routes. Another issue involved database integrity, where deleting a user did not cascade delete associated journal entries and comments. This was fixed by configuring cascade deletion in the database models. Input validation was also improved to handle missing or invalid data gracefully, returning appropriate HTTP status codes and error messages. 
+During testing, several issues were identified and resolved. Initial tests revealed that some endpoints did not properly validate JWT tokens, allowing unauthorized access. This was addressed by adding token validation to all protected routes. Another issue involved database integrity, where deleting a user did not cascade delete associated journal entries and comments. This was fixed by configuring cascade deletion in the database models. Input validation was also improved to handle missing or invalid data, returning correct HTTP status codes and error messages. 
 
 
 ---
