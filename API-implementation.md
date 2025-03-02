@@ -133,7 +133,7 @@ In this section it is your responsibility that your API handles requests correct
 
 The Journal API includes a comprehensive suite of functional tests to ensure that all endpoints behave as expected. The tests are implemented using Python's unittest framework and cover the following scenarios:
 
-# User Management:
+### User Management:
 
 * Registration of a new user.
 
@@ -141,7 +141,7 @@ The Journal API includes a comprehensive suite of functional tests to ensure tha
 
 * Retrieval, update, and deletion of user details.
 
-# Journal Entry Management:
+### Journal Entry Management:
 
 * Creation of a new journal entry.
 
@@ -149,7 +149,7 @@ The Journal API includes a comprehensive suite of functional tests to ensure tha
 
 * Update and deletion of a specific journal entry.
 
-# Comment Management:
+### Comment Management:
 
 * Adding a comment to a journal entry.
 
