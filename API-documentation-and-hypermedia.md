@@ -93,6 +93,11 @@ Each resource is an application state, and the links or location headers in resp
 ---
 :pencil2: *You do not need to write anything in this section, just complete the implementation.*
 
+We have chosen to return hypermedia controls in each JSON response, following the HAL style (application/hal+json). Each resource includes a _links object with self, next, and related links. This allows clients to discover relevant endpoints dynamically instead of relying on hardcoded URLs. Specifically:
+
+1. Each journal entry includes a comments link so the client can navigate to /entries/{id}/comments.
+2. Each user includes a self link and entries link if they want to see the user’s journal entries, etc.”
+
 ---
 
 ### RESTful API testing using hypermedia
@@ -132,6 +137,12 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on  the main errors you have solved thanks to the functional tests.*
 
+The tests revealed repeated Subject must be a string errors, which we fixed by ensuring create_access_token(identity=str(user.id)). We also found partial update misunderstandings via tests that expected 200 but got 404 or 422, that requires us to unify request payloads with Marshmallow schema definitions. Here are the common error founded and the solutions to solve it
+
+1. JWT subject must be a string, not an integer
+2. Database scoping issues (db.create_all() not referencing the same db)
+3. Marshmallow validation errors (422) if required fields are missing
+
 ---
 ## Justification on Hypermedia Implementation
 
@@ -148,6 +159,8 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 ---
 
 :pencil2: <em>Write your text here </em>
+
+
 
 
 ---
@@ -188,6 +201,7 @@ For all resources you must cover:
 
 :pencil2: <em>Put the link to your API documentation here</em>
 
+We created an OpenAPI 3.0 specification using Swagger Editor. The final YAML is available in the docs/ folder. We then hosted it on Swagger UI to provide interactive documentation
 
 ---
 
