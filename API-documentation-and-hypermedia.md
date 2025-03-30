@@ -93,11 +93,6 @@ Each resource is an application state, and the links or location headers in resp
 ---
 :pencil2: *You do not need to write anything in this section, just complete the implementation.*
 
-We have chosen to return hypermedia controls in each JSON response, following the HAL style (application/hal+json). Each resource includes a _links object with self, next, and related links. This allows clients to discover relevant endpoints dynamically instead of relying on hardcoded URLs. Specifically:
-
-1. Each journal entry includes a comments link so the client can navigate to /entries/{id}/comments.
-2. Each user includes a self link and entries link if they want to see the user’s journal entries, etc.”
-
 ---
 
 ### RESTful API testing using hypermedia
@@ -160,6 +155,10 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 :pencil2: <em>Write your text here </em>
 
+We have chosen to return hypermedia controls in each JSON response, following the HAL style (application/hal+json). Each resource includes a _links object with self, next, and related links. This allows clients to discover relevant endpoints dynamically instead of relying on hardcoded URLs. Specifically:
+
+1. Each journal entry includes a comments link so the client can navigate to /entries/{id}/comments.
+2. Each user includes a self link and entries link if they want to see the user’s journal entries, etc.”
 
 
 
