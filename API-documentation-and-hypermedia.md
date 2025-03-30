@@ -53,15 +53,24 @@ You can get a maximum of 18 points after completing this section. More detailed 
 <bloquote>
 Include a state diagram of your application, with all the application states. Each resource must be an application state. Describe also the state transitions. To build this diagram you should reuse the diagram created in DL1. You can use online tools such as <a href="https://www.draw.io/">draw.io or <a href="https://www.lucidchart.com/">lucidchart</a> to create the diagrams. You have an example in the following image
 
-![Alt text](diagram_api_hypermedia_deliverable_4.png "Relational Database Phase 1")
 
 </bloquote>
 
 </details>
 
+
+
 ---
 
 :pencil2: *Draw here your state machine diagram*
+
+![Alt text](diagram_api_hypermedia_deliverable_4.png "Relational Database Phase 1")
+
+/users is the collection of users. POST /users/register transitions to GET /users/{id} after successful creation.
+
+/entries is the collection of journal entries. POST /entries leads to GET /entries/{id} upon success.
+
+Each resource is an application state, and the links or location headers in responses guide the client to the next possible state.
 
 ---
 ## Hypermedia implementation 
