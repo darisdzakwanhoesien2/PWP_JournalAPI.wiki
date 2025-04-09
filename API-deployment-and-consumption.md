@@ -63,7 +63,11 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+The PWP Journal Client is a Python-based CLI application that interacts with the RESTful PWP Journal API. It allows users to register, log in, create journal entries, edit or delete them, comment on entries, and view the edit history. The primary goal of the client is to provide a quick, text-based interface for journaling and note-taking with secure authentication via JWT tokens.
+
+It is intended for developers, students, and writers who prefer a terminal-based interface or wish to automate journaling tasks via scripts. This CLI client demonstrates full integration with the API and supports token management, error handling, and entry/comment workflows.
+
+The client utilizes typer, requests, and rich libraries for a modern CLI experience.
 
 ---
 
@@ -84,7 +88,10 @@ Provide a use case diagram of your application. For each case, specify which is 
 ---
 
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
+![Alt text](Functional_Requirements.png "Relational Database Phase 1")
+- Each user use case is tied to a corresponding RESTful API resource.
+- The authentication flow is mandatory before interacting with secured resources (entries/comments).
+- Users can manage their own entries and view relevant details using command-line flags.
 
 ---
 
@@ -105,8 +112,9 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
-
+![Alt text](Client_Design.png "Relational Database Phase 1")
+- The CLI is organized into modules: auth, entry, and comment
+- Each module corresponds to commands and subcommands available via Typer.
 ---
 
 ### Screen workflow
@@ -125,7 +133,10 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Add your diagrams here*
+![Alt text](Screen_Workflow.png "Relational Database Phase 1")
+- The workflow reflects typical journaling interactions.
+- Navigation between entry views, comments, and edit forms follows a clean, linear flow.
+- CLI command patterns follow main.py auth login, main.py entry list, etc.
 
 ## Client implementation
 
@@ -158,7 +169,32 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+The client application is implemented in Python using the Typer library for CLI, along with Requests for HTTP calls and Rich for styled output. The CLI supports the following functionalities:
+- Register a user
+- Log in / log out
+- View current login state
+- List, create, edit, delete journal entries
+- Add, list, delete comments
+- View edit history
+
+All source code is in the /client folder, with modules like auth_cli.py, entries_cli.py, comments_cli.py, and main.py integrating them under one CLI interface.
+
+```bash
+# Register a new user
+$ python client/main.py auth register --username alice --email alice@example.com --password secure123
+✅ Registered!
+
+# Log in as the user
+$ python client/main.py auth login --email alice@example.com --password secure123
+✅ Logged in
+
+# List journal entries (none at first)
+$ python client/main.py entry list
+[]
+```
+
+![Alt text](testing.png "Relational Database Phase 1")
+
 
 ---
 
@@ -185,8 +221,12 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+This auxiliary service runs as a separate FastAPI app that computes journal statistics (e.g., word counts, entry frequency) and returns JSON summaries. The service accesses the main API periodically or on-demand.
 
+It supports:
+- Summary statistics: entries per day/week/month
+- Word frequency analysis
+- Token sentiment snapshot (basic VADER integration)
 ---
 
 ### Functional requirements
@@ -239,7 +279,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Do not need to write anything here. Implement your service*
+![Alt text](Functional_Requirements_Diagram.png "Relational Database Phase 1")
 
 ---
 
@@ -267,7 +307,7 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-:pencil2: *Add your diagram here*
+![Alt text](Deployment_Architecture.png "Relational Database Phase 1")
 
 ---
 
@@ -287,7 +327,11 @@ List all components you are using and a description of the role and functionalit
 
 ---
 
-:pencil2: *Add your text here*
+- Docker + docker-compose: containerize and orchestrate API + DB
+- Gunicorn: WSGI server for running Flask app in production
+- PostgreSQL: production-grade relational DB
+- FastAPI: used in auxiliary service for stats + async support
+- Flasgger: Swagger/OpenAPI integration
 
 ---
 
@@ -322,6 +366,13 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 ---
 
 :pencil: *Do not need to write anything here. Deploy your API and include all necessary files in the repository*
+
+Deployment Instructions
+- Dockerfile: production-ready container for Flask API
+- docker-compose.yml: spin up both API and DB
+- init_db.py: initialize schema
+
+All necessary files are inside the repo for building and deploying locally or to a platform like Railway/Render.
 
 ---
 
