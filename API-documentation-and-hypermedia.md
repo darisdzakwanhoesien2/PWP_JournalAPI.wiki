@@ -200,7 +200,7 @@ For all resources you must cover:
 
 :pencil2: <em>Put the link to your API documentation here</em>
 
-We created an OpenAPI 3.0 specification using Swagger Editor. The final YAML is available in the docs/ folder. We then hosted it on Swagger UI to provide interactive documentation
+We created an OpenAPI 3.0 specification using Swagger Editor. The final YAML is available in the docs/openapi.yaml. We then hosted it on Swagger UI to provide interactive documentation. 
 
 ---
 
