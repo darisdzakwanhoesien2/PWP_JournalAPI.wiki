@@ -206,6 +206,8 @@ We created an OpenAPI 3.0 specification using Swagger Editor. The final YAML is 
 
 ## Use of AI
 
+ChatGPT was used to suggest RESTful best practices for hypermedia.
+
 ---
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
