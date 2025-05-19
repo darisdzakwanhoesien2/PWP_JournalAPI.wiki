@@ -127,7 +127,11 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+:pencil2: Taking the Programmable Web course was a real eye-opener, and working on the Journal API project taught me a ton about building and deploying APIs.
+
+The course’s focus on practical, hands-on learning was spot-on. The exercises, like setting up Flask endpoints in journalapi/api.py and writing tests with Pytest in tests/*.py, built my confidence step by step. I loved how the lectures explained REST and hypermedia (HAL with _links like self and comments) clearly, making complex ideas feel approachable. 
+
+The course could also clarify expectations for documentation. Writing the wiki and README.md was fine, but I wasn’t sure how detailed they needed to be or how to format reflections like this one. A template or example wiki page would’ve given me a better starting point.
 
 ---
 
