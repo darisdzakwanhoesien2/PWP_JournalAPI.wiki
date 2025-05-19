@@ -67,7 +67,12 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 
-:pencil2: *Write here your text*
+:pencil2: Despite the application applies modularity, hypermedia (HAL-style) links. There are plenty of things that can be developed in the future. 
+1. Implementation of Handler Delegation & DRY Logic: some inline logic to handle database query and error handline can be consolidated, to centralize the business logic, improve testability towards passing 100 percent and maintain consistency across API and CLI
+2. Validation Schema: There is a need for separating the input and output schema (like UserSchema and UserOutSchema), and manage the error handling well
+3. Authorization & Ownership Enforcement: It's crucial on user authentication, like the modifying journal/comments once the user is authenticated
+4. Pagination & Search Query: This is crucial to mitigate excessive memory and execution time due to returning the full lists from the endpoints
+
 
 ---
 
@@ -87,7 +92,7 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
+:pencil2: These project is rather new to me, it's giving me a new exploration on building well-architected, production-ready backend system, with strong modularity, extensibility, and real-world deployment practices. The exploration of implementing business logic into microservice architecture, that also build with proper design principle, and adapting the solution with modern REST API practices, and Incorporating HAL-style hypermedia and also implementing JWT-based authentication
 
 ---
 
