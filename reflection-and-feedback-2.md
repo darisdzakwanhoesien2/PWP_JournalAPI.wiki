@@ -47,8 +47,7 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 
 
 
-:pencil2: *Write the name of the student that wrote this section*
-Muhammad Ramish
+:pencil2: Muhammad Ramish
 ---
 ## Future Work
 <details>
@@ -67,7 +66,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 
-:pencil2: *Write here your text*
+:pencil2: Right now, the client is a CLI, which works but isn’t super intuitive for everyone. I’d build a web-based UI, maybe using Flask or React, so users can interact with the API through a browser. This would make it easier for non-technical users to create journal entries or add comments without learning command-line syntax. It’s needed because a GUI would broaden the app’s audience and improve accessibility. Moreover, deploying to Rahti 2 was manual (building/pushing Docker images, running oc commands). I’d set up a GitHub Actions pipeline to automate building, testing, and deploying images to Docker Hub and Rahti 2 on each push. This would save time, reduce errors like the Dockerfile syntax issue, and make updates smoother.
 
 ---
 
