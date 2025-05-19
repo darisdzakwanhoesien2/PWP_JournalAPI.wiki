@@ -64,7 +64,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 :pencil2: *Draw here your state machine diagram*
 
-![Alt text](diagram_api_hypermedia_deliverable_4.jpeg "Relational Database Phase 1")
+![Alt text](diagram_api_hypermedia_deliverable_4.jpg "Relational Database Phase 1")
 
 /users is the collection of users. POST /users/register transitions to GET /users/{id} after successful creation.
 
