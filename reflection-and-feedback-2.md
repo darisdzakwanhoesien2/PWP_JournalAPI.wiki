@@ -107,7 +107,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+:pencil2: The main difficulty was adding HAL _links to every resource (journal_entry.py, comment.py) was tedious and error-prone. I struggled to ensure all links (self, edit, comments) were consistent and tested, especially since the hypermedia diagram came late. Writing tests was easier than expected. Pytest’s setup (setUp, tearDown) and Flask’s test client made it simple to mock API calls and check responses. Achieving 96% coverage was satisfying, even if I missed a few lines.
 
 ---
 
