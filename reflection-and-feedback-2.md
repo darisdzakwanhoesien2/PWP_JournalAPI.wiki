@@ -86,7 +86,7 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
+:pencil2: I used SQLite for simplicity, but it’s not ideal for production (e.g., single-pod limitation in Rahti 2). I’d start with PostgreSQL, as shown in Exercise 3’s extra section, to handle concurrent users better. Switching databases mid-project would’ve been tough, so planning for scalability early is key. Also, I added HAL _links late, which meant refactoring journal_entry.py, comment.py, and edit_history.py. Next time, I’d design the hypermedia structure upfront, sketching out relations like comments and history before coding. This would’ve saved time and made the API more consistent.
 
 ---
 
