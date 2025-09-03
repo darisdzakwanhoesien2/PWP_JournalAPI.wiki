@@ -327,11 +327,13 @@ List all components you are using and a description of the role and functionalit
 
 ---
 
-- Docker + docker-compose: containerize and orchestrate API + DB
-- Gunicorn: WSGI server for running Flask app in production
-- PostgreSQL: production-grade relational DB
-- FastAPI: used in auxiliary service for stats + async support
-- Flasgger: Swagger/OpenAPI integration
+Database: SQLite (pwp_db.sqlite3)
+
+Server: Gunicorn (Flask WSGI)
+
+Auxiliary services: None (or FastAPI if used)
+
+Libraries: Flask, Flask-JWT-Extended, Flask-Caching, SQLAlchemy, Typer (for CLI client), Requests, Ric
 
 ---
 
@@ -368,10 +370,15 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 :pencil: *Do not need to write anything here. Deploy your API and include all necessary files in the repository*
 
 Deployment Instructions
-- Dockerfile: production-ready container for Flask API
-- docker-compose.yml: spin up both API and DB
-- init_db.py: initialize schema
+Flask app location: src/app.py
 
+Virtual environment: myenv
+
+Gunicorn command used:
+
+cd ~/journal-api
+source myenv/bin/activate
+gunicorn -w 4 -b 0.0.0.0:5000 src.app:app --daemon
 All necessary files are inside the repo for building and deploying locally or to a platform like Railway/Render.
 
 ---
